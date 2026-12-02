@@ -1,0 +1,344 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Antony Melville CV</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: flight-log dossier — HUD hero with a live flight path, then a two-column log (sidebar instruments + mission timeline) */
+:root{
+  --bg:#0A1120; --surface:#101A2E; --surface-2:#15223B; --fg:#E7EDF6; --muted:#8C9CB6; --line:#22314F;
+  --accent:#FF8A3D; --accent-soft:rgba(255,138,61,.14); --sky:#6CC4FF;
+  --f-display:"Chakra Petch", "Rajdhani", system-ui, sans-serif;
+  --f-body:"IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --f-mono:"IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  color-scheme:dark;
+}
+@media (prefers-color-scheme: light){:root:not([data-theme="dark"]){
+  --bg:#F2F5FA; --surface:#FFFFFF; --surface-2:#EAF0F8; --fg:#0D1930; --muted:#53647F; --line:#D3DCEA;
+  --accent:#D9620F; --accent-soft:rgba(217,98,15,.10); --sky:#1A7FC4; color-scheme:light }}
+:root[data-theme="light"]{
+  --bg:#F2F5FA; --surface:#FFFFFF; --surface-2:#EAF0F8; --fg:#0D1930; --muted:#53647F; --line:#D3DCEA;
+  --accent:#D9620F; --accent-soft:rgba(217,98,15,.10); --sky:#1A7FC4; color-scheme:light }
+
+*{box-sizing:border-box}
+body{background:var(--bg); color:var(--fg); font:400 15px/1.6 var(--f-body); -webkit-font-smoothing:antialiased}
+.wrap{max-width:1080px; margin:0 auto; padding-left:max(16px, env(safe-area-inset-left,0px)); padding-right:max(16px, env(safe-area-inset-right,0px))}
+a{color:inherit}
+.mono{font-family:var(--f-mono)}
+h1,h2,h3{font-family:var(--f-display); text-wrap:balance; margin:0}
+
+/* HERO */
+.hero{position:relative; overflow:hidden; border-bottom:1px solid var(--line);
+  background:
+    radial-gradient(900px 400px at 85% -10%, var(--accent-soft), transparent 60%),
+    linear-gradient(var(--line) 1px, transparent 1px) 0 0/48px 48px,
+    linear-gradient(90deg, var(--line) 1px, transparent 1px) 0 0/48px 48px,
+    var(--bg);
+  margin-top:calc(-1 * env(safe-area-inset-top,0px)); padding-top:env(safe-area-inset-top,0px)}
+.hero::after{content:""; position:absolute; inset:0; background:linear-gradient(180deg, transparent 40%, var(--bg)); pointer-events:none}
+#flight{position:absolute; inset:0; width:100%; height:100%; z-index:1; pointer-events:none}
+.hero .wrap{position:relative; z-index:2; padding-block:3.2rem 2.6rem}
+.hud{display:flex; flex-wrap:wrap; gap:.5rem 1.4rem; font:500 11.5px/1 var(--f-mono); letter-spacing:.12em; text-transform:uppercase; color:var(--muted)}
+.hud b{color:var(--accent); font-weight:500}
+.status{display:inline-flex; align-items:center; gap:.5rem}
+.dot{width:8px; height:8px; border-radius:50%; background:var(--accent); box-shadow:0 0 0 0 var(--accent); animation:ping 2s infinite}
+@keyframes ping{0%{box-shadow:0 0 0 0 var(--accent)}70%{box-shadow:0 0 0 10px transparent}100%{box-shadow:0 0 0 0 transparent}}
+.name{font-size:clamp(2.6rem, 8vw, 5.4rem); line-height:.95; font-weight:700; letter-spacing:-.01em; margin-top:1.4rem; text-transform:uppercase}
+.name span{color:transparent; -webkit-text-stroke:1.5px var(--fg)}
+.role{font:600 clamp(1.05rem,2.4vw,1.35rem)/1.35 var(--f-display); margin-top:1rem; color:var(--fg)}
+.role em{font-style:normal; color:var(--accent)}
+.tags{display:flex; flex-wrap:wrap; gap:.5rem; margin-top:1.3rem}
+.tag{font:500 12px/1 var(--f-mono); padding:.5rem .7rem; border:1px solid var(--line); background:color-mix(in srgb, var(--surface) 80%, transparent); border-radius:3px; letter-spacing:.04em}
+.tag.hot{border-color:var(--accent); color:var(--accent)}
+.contact{display:flex; flex-wrap:wrap; gap:.4rem 1.6rem; margin-top:1.8rem; font:400 13px/1.4 var(--f-mono); color:var(--muted)}
+.contact a{text-decoration:none; border-bottom:1px dotted var(--muted)}
+.contact a:hover{color:var(--accent); border-color:var(--accent)}
+.contact span{user-select:all}
+
+/* KPI strip */
+.kpis{display:grid; grid-template-columns:repeat(4,1fr); border:1px solid var(--line); background:var(--surface); margin-top:2.2rem}
+.kpi{padding:1rem 1.1rem; border-right:1px solid var(--line)}
+.kpi:last-child{border-right:0}
+.kpi .v{font:700 1.9rem/1 var(--f-display); font-variant-numeric:tabular-nums}
+.kpi .v small{font-size:.95rem; color:var(--accent); margin-left:.15rem}
+.kpi .l{font:500 10.5px/1.35 var(--f-mono); letter-spacing:.1em; text-transform:uppercase; color:var(--muted); margin-top:.45rem}
+
+/* BODY GRID */
+main .wrap{display:grid; grid-template-columns:300px 1fr; gap:2.6rem; padding-block:2.8rem 3.5rem}
+aside, .log{min-width:0}
+.sec-h{display:flex; align-items:center; gap:.7rem; font:600 12px/1 var(--f-mono); letter-spacing:.16em; text-transform:uppercase; color:var(--muted); margin-bottom:1.1rem}
+.sec-h::after{content:""; flex:1; height:1px; background:var(--line)}
+.sec-h i{font-style:normal; color:var(--accent)}
+aside section + section{margin-top:2.2rem}
+.about{font-size:15px; color:var(--fg)}
+.about p{margin:0 0 .8rem}
+
+.cert{border:1px solid var(--accent); background:var(--accent-soft); padding:1rem; position:relative; border-radius:3px}
+.cert + .cert{margin-top:.7rem}
+.cert .k{font:500 10.5px/1 var(--f-mono); letter-spacing:.14em; color:var(--accent); text-transform:uppercase}
+.cert .t{font:600 15px/1.3 var(--f-display); margin-top:.45rem}
+.cert .s{font:400 12px/1.4 var(--f-mono); color:var(--muted); margin-top:.3rem}
+
+.skill{margin-bottom:.85rem}
+.skill .row{display:flex; justify-content:space-between; font-size:13.5px; font-weight:500}
+.skill .row span:last-child{font:400 11px/1.6 var(--f-mono); color:var(--muted); letter-spacing:.06em}
+.bar{height:4px; background:var(--line); margin-top:.35rem; position:relative; overflow:hidden; border-radius:2px}
+.bar i{position:absolute; inset:0 auto 0 0; background:linear-gradient(90deg, var(--sky), var(--accent)); width:var(--w)}
+.chips{display:flex; flex-wrap:wrap; gap:.4rem}
+.chip{font:500 12px/1 var(--f-mono); padding:.45rem .6rem; background:var(--surface-2); border-radius:3px}
+.edu .t{font:600 15px/1.3 var(--f-display)}
+.edu .s{font-size:13px; color:var(--muted)}
+
+/* MISSION LOG */
+.mission{position:relative; padding:0 0 2rem 2rem; border-left:1px dashed var(--line)}
+.mission:last-child{padding-bottom:0}
+.mission::before{content:""; position:absolute; left:-7px; top:.35rem; width:12px; height:12px; border:2px solid var(--muted); background:var(--bg); transform:rotate(45deg)}
+.mission.current::before{border-color:var(--accent); background:var(--accent)}
+.m-meta{display:flex; flex-wrap:wrap; gap:.3rem 1rem; font:500 11.5px/1.3 var(--f-mono); letter-spacing:.08em; text-transform:uppercase; color:var(--muted)}
+.m-meta .code{color:var(--accent)}
+.mission h3{font-size:1.3rem; font-weight:600; margin-top:.45rem; line-height:1.25}
+.mission h3 small{display:block; font:500 14px/1.4 var(--f-body); color:var(--muted); margin-top:.15rem}
+.mission ul{margin:.75rem 0 0; padding:0; list-style:none; display:grid; gap:.45rem}
+.mission li{position:relative; padding-left:1.15rem; font-size:14.5px; max-width:66ch}
+.mission li::before{content:""; position:absolute; left:0; top:.68em; width:7px; height:1.5px; background:var(--accent)}
+.card{background:var(--surface); border:1px solid var(--line); padding:1.2rem 1.3rem; border-radius:3px; margin-top:.2rem}
+.early{display:grid; grid-template-columns:repeat(3,1fr); gap:.8rem; margin-top:.8rem}
+.early div{background:var(--surface); border:1px solid var(--line); padding:.85rem; border-radius:3px; font-size:13.5px}
+.early b{display:block; font:600 14px/1.3 var(--f-display); margin-bottom:.2rem}
+.early span{color:var(--muted); font:400 11.5px/1.3 var(--f-mono)}
+
+footer{border-top:1px solid var(--line)}
+footer .wrap{padding-block:1.4rem; display:flex; flex-wrap:wrap; justify-content:space-between; gap:.6rem; font:400 11.5px/1.4 var(--f-mono); color:var(--muted); letter-spacing:.06em}
+
+/* entrance: visible resting state, gentle lift */
+@media (prefers-reduced-motion: no-preference){
+  .rise{animation:rise .7s cubic-bezier(.2,.7,.2,1) both}
+  .d1{animation-delay:.05s}.d2{animation-delay:.15s}.d3{animation-delay:.25s}.d4{animation-delay:.35s}
+  @keyframes rise{from{transform:translateY(10px)}to{transform:none}}
+}
+@media (prefers-reduced-motion: reduce){.dot{animation:none}}
+
+@media (max-width:860px){
+  main .wrap{grid-template-columns:1fr; gap:2.4rem}
+  .kpis{grid-template-columns:repeat(2,1fr)}
+  .kpi:nth-child(2){border-right:0}
+  .kpi:nth-child(-n+2){border-bottom:1px solid var(--line)}
+  .early{grid-template-columns:1fr}
+}
+
+/* PRINT: clean 2-page CV */
+@media print{
+  :root{--bg:#fff; --surface:#fff; --surface-2:#F1F4F8; --fg:#0D1930; --muted:#4D5D78; --line:#D3DCEA; --accent:#D9620F; --accent-soft:#FFF3EA; --sky:#1A7FC4}
+  body{font-size:11pt}
+  #flight,.hero::after{display:none}
+  .hero{background:#fff}
+  .hero .wrap{padding-block:0 1rem}
+  .dot{animation:none}
+  main .wrap{grid-template-columns:230px 1fr; gap:1.6rem; padding-block:1rem}
+  .mission{break-inside:avoid}
+  .name span{-webkit-text-stroke:1px var(--fg)}
+}
+</style>
+
+<header class="hero">
+  <canvas id="flight" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <div class="hud rise">
+      <span class="status"><span class="dot"></span><b>Disponible</b> · abierto a nuevos proyectos</span>
+      <span>LOC −33.45°, −70.66° · Santiago, CL</span>
+      <span>Piloto RPA certificado · DGAC</span>
+    </div>
+    <h1 class="name rise d1">Antony<br><span>Melville</span></h1>
+    <p class="role rise d2">Marketing Lead en <em>tecnología y drones</em> · Influencers · Relaciones públicas · LATAM</p>
+    <div class="tags rise d2">
+      <span class="tag hot">Ecosistema DJI · 2019–2026</span>
+      <span class="tag">Influencer Marketing</span>
+      <span class="tag">PR &amp; vocería</span>
+      <span class="tag">Negociación</span>
+      <span class="tag">Marketing regional LATAM</span>
+    </div>
+    <div class="contact rise d3">
+      <span>+56 9 5699 4513</span>
+      <span>antony.melville.ibanez@gmail.com</span>
+      <a href="https://www.linkedin.com/in/antonymelville" target="_blank" rel="noopener">linkedin.com/in/antonymelville</a>
+    </div>
+    <div class="kpis rise d4">
+      <div class="kpi"><div class="v">15<small>+</small></div><div class="l">años en tecnología y marketing</div></div>
+      <div class="kpi"><div class="v">~8</div><div class="l">años en el ecosistema DJI</div></div>
+      <div class="kpi"><div class="v">2</div><div class="l">certificaciones DGAC (diurna + nocturna)</div></div>
+      <div class="kpi"><div class="v">LATAM</div><div class="l">marketing regional para DJI</div></div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <aside>
+      <section>
+        <div class="sec-h"><i>//</i> Perfil</div>
+        <div class="about">
+          <p>Marketer de tecnología con casi 8 años en el ecosistema DJI, la marca líder mundial de drones. Combino estrategia de marca, influencers y relaciones públicas con algo poco común en marketing: soy piloto de drones certificado por la DGAC.</p>
+          <p>Conozco el negocio de punta a punta, desde la bodega y el e-commerce hasta la vocería en medios. Busco una marca o startup que esté construyendo lo que viene.</p>
+        </div>
+      </section>
+
+      <section>
+        <div class="sec-h"><i>//</i> Certificaciones</div>
+        <div class="cert"><div class="k">DGAC Chile</div><div class="t">Operador de Drones RPA/UA</div><div class="s">Credencial de piloto a distancia</div></div>
+        <div class="cert"><div class="k">DGAC Chile</div><div class="t">Vuelos nocturnos RPA/UA</div><div class="s">Fuera de áreas pobladas</div></div>
+      </section>
+
+      <section>
+        <div class="sec-h"><i>//</i> Competencias</div>
+        <div class="skill"><div class="row"><span>Marketing de influencers</span><span>CORE</span></div><div class="bar"><i style="--w:95%"></i></div></div>
+        <div class="skill"><div class="row"><span>Relaciones públicas y medios</span><span>CORE</span></div><div class="bar"><i style="--w:90%"></i></div></div>
+        <div class="skill"><div class="row"><span>Negociación y alianzas</span><span>CORE</span></div><div class="bar"><i style="--w:90%"></i></div></div>
+        <div class="skill"><div class="row"><span>Trade marketing y retail</span><span>AVANZADO</span></div><div class="bar"><i style="--w:82%"></i></div></div>
+        <div class="skill"><div class="row"><span>Campañas multicanal</span><span>AVANZADO</span></div><div class="bar"><i style="--w:80%"></i></div></div>
+        <div class="skill"><div class="row"><span>Dirección de arte</span><span>AVANZADO</span></div><div class="bar"><i style="--w:75%"></i></div></div>
+      </section>
+
+      <section>
+        <div class="sec-h"><i>//</i> Stack</div>
+        <div class="chips">
+          <span class="chip">DJI Ecosystem</span><span class="chip">Pilotaje RPA</span><span class="chip">Prestashop</span><span class="chip">BSale</span><span class="chip">Paid media</span><span class="chip">Cross-channel</span><span class="chip">Producción gráfica</span>
+        </div>
+      </section>
+
+      <section class="edu">
+        <div class="sec-h"><i>//</i> Formación</div>
+        <div class="t">Publicista, mención Dirección de Arte</div>
+        <div class="s">Instituto Profesional de Chile · 2008–2012</div>
+        <div class="s" style="margin-top:.7rem"><b style="color:var(--fg)">Idiomas:</b> español nativo · inglés</div>
+      </section>
+    </aside>
+
+    <div class="log">
+      <div class="sec-h"><i>//</i> Registro de misiones</div>
+
+      <article class="mission current">
+        <div class="m-meta"><span class="code">MSN-07</span><span>Jul 2020 — Nov 2026</span><span>Las Condes, Santiago</span></div>
+        <h3>Coordinador de Marketing<small>DJI DroneStore</small></h3>
+        <ul>
+          <li>Lideré el marketing de la tienda DJI en Chile y posicioné la marca en el mercado de drones de Chile y Latinoamérica.</li>
+          <li>Construí y gestioné el programa de influencers: selección, negociación y colaboración con creadores y figuras del mundo tech.</li>
+          <li>Fui vocero de la marca en medios y lideré relaciones públicas y campañas publicitarias.</li>
+          <li>Negocié acuerdos con creadores, medios y socios comerciales en beneficio de la marca.</li>
+          <li>Aporté credibilidad técnica a la comunicación de producto como piloto certificado DGAC.</li>
+        </ul>
+      </article>
+
+      <article class="mission">
+        <div class="m-meta"><span class="code">MSN-06</span><span>May 2022 — Oct 2022</span><span>Regional</span></div>
+        <h3>Marketing Coordinator LATAM<small>DJI</small></h3>
+        <ul>
+          <li>Desarrollé estrategias de marketing para Latinoamérica con adaptación cultural por mercado.</li>
+          <li>Colaboré con equipos globales de DJI para ejecutar un branding coherente en la región.</li>
+          <li>Participé en la ejecución de campañas cross-channel.</li>
+        </ul>
+      </article>
+
+      <article class="mission">
+        <div class="m-meta"><span class="code">MSN-05</span><span>Ene 2019 — Jul 2020</span><span>Santiago</span></div>
+        <h3>Coordinador de Logística<small>DJI DroneStore</small></h3>
+        <ul>
+          <li>Gestioné inventario en BSale y creé productos en la tienda online en Prestashop.</li>
+          <li>Coordiné el abastecimiento de los puntos de venta para asegurar disponibilidad a tiempo.</li>
+          <li>Integré marketing y comunicación con la operación, lo que me llevó al rol de marketing.</li>
+        </ul>
+      </article>
+
+      <article class="mission">
+        <div class="m-meta"><span class="code">MSN-04</span><span>Ago 2016 — Nov 2017</span><span>Santiago</span></div>
+        <h3>Marketing Director<small>Infinitas Soluciones</small></h3>
+        <ul>
+          <li>Lideré la planificación y ejecución de campañas multicanal para marcas clientes.</li>
+          <li>Administré el presupuesto de marketing y negocié compra de medios para maximizar el impacto.</li>
+          <li>Coordiné equipos y monitoreé el rendimiento de las campañas.</li>
+        </ul>
+      </article>
+
+      <article class="mission">
+        <div class="m-meta"><span class="code">MSN-03</span><span>Nov 2015 — Mar 2016</span></div>
+        <h3>Trade Marketing &amp; Trainer<small>B-Mobile</small></h3>
+        <ul>
+          <li>Gestioné exhibición y capacitación de la fuerza de ventas para una marca de smartphones.</li>
+          <li>Analicé el sell-out y propuse acciones comerciales a gerentes y jefes de venta del retail.</li>
+        </ul>
+      </article>
+
+      <article class="mission">
+        <div class="m-meta"><span class="code">MSN-02</span><span>Oct 2013 — Jun 2015</span><span>Chile</span></div>
+        <h3>Coordinador Trade Marketing Huawei<small>Infinitas Soluciones · antes Supervisor y Asesor de Ventas</small></h3>
+        <ul>
+          <li>Coordiné el equipo de trade marketing y supervisores de Huawei en retail, según lineamientos del KAM.</li>
+          <li>Controlé el sell-out semanal por cadena y reporté planes de acción al cliente.</li>
+          <li>Supervisé promotores y trades en terreno a lo largo de Chile.</li>
+        </ul>
+      </article>
+
+      <article class="mission">
+        <div class="m-meta"><span class="code">MSN-01</span><span>2011 — 2012</span><span>Despegue</span></div>
+        <h3>Inicios en diseño y retail tech</h3>
+        <div class="early">
+          <div><b>Productor Gráfico</b><span>Brandbook · 2012</span><br>Avisos para Costanera Center, Jumbo y Chilexpress.</div>
+          <div><b>Director de Arte</b><span>Le France · 2012</span><br>Piezas impresas y merchandising.</div>
+          <div><b>Asesor de Ventas</b><span>LG Mobile · 2011</span><br>Mi entrada al mundo tech.</div>
+        </div>
+      </article>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>ANTONY MELVILLE · MARKETING × TECH × DRONES</span>
+    <span>Referencias disponibles a solicitud</span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  const c=document.getElementById('flight'); if(!c) return;
+  const ctx=c.getContext('2d');
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let w,h,dpr,t=0;
+  function size(){dpr=Math.min(devicePixelRatio||1,2); w=c.clientWidth; h=c.clientHeight; c.width=w*dpr; c.height=h*dpr; ctx.setTransform(dpr,0,0,dpr,0,0)}
+  function col(name){return getComputedStyle(document.documentElement).getPropertyValue(name).trim()}
+  // flight path: smooth lissajous across the right side of the hero
+  function pt(s){const cx=w*.74, cy=h*.42, rx=Math.min(w*.22,280), ry=Math.min(h*.28,150);
+    return [cx+rx*Math.sin(s), cy+ry*Math.sin(2*s)*.8]}
+  function draw(){
+    ctx.clearRect(0,0,w,h);
+    const acc=col('--accent'), sky=col('--sky'), line=col('--line');
+    // radar rings
+    const [rcx,rcy]=[w*.74,h*.42];
+    ctx.strokeStyle=line; ctx.lineWidth=1;
+    for(let r=60;r<380;r+=70){ctx.beginPath(); ctx.arc(rcx,rcy,r,0,Math.PI*2); ctx.stroke()}
+    // sweep
+    ctx.save(); ctx.translate(rcx,rcy); ctx.rotate(t*.6);
+    const g=ctx.createLinearGradient(0,0,340,0); g.addColorStop(0,sky); g.addColorStop(1,'transparent');
+    ctx.globalAlpha=.18; ctx.fillStyle=g; ctx.beginPath(); ctx.moveTo(0,0); ctx.arc(0,0,340,-.18,.18); ctx.closePath(); ctx.fill(); ctx.restore();
+    // path
+    ctx.globalAlpha=.55; ctx.setLineDash([4,6]); ctx.strokeStyle=sky; ctx.beginPath();
+    for(let s=0;s<=Math.PI*2+.01;s+=.04){const [x,y]=pt(s); s?ctx.lineTo(x,y):ctx.moveTo(x,y)} ctx.stroke(); ctx.setLineDash([]);
+    // trail
+    for(let i=0;i<40;i++){const [x,y]=pt(t-i*.02); ctx.globalAlpha=(1-i/40)*.8; ctx.fillStyle=acc; ctx.beginPath(); ctx.arc(x,y,2.4*(1-i/40)+.6,0,Math.PI*2); ctx.fill()}
+    // drone
+    const [x,y]=pt(t); ctx.globalAlpha=1; ctx.strokeStyle=acc; ctx.lineWidth=1.6;
+    ctx.beginPath(); ctx.moveTo(x-9,y-9); ctx.lineTo(x+9,y+9); ctx.moveTo(x+9,y-9); ctx.lineTo(x-9,y+9); ctx.stroke();
+    for(const [dx,dy] of [[-9,-9],[9,-9],[-9,9],[9,9]]){ctx.beginPath(); ctx.arc(x+dx,y+dy,4.5,0,Math.PI*2); ctx.stroke()}
+    ctx.fillStyle=acc; ctx.fillRect(x-3,y-3,6,6);
+    // telemetry label
+    ctx.font='500 10px "IBM Plex Mono", monospace'; ctx.fillStyle=col('--muted');
+    ctx.fillText('ALT '+(118+Math.round(Math.sin(t*1.3)*6))+' m · '+(14+Math.round(Math.cos(t)*2))+' m/s',x+16,y-14);
+    ctx.globalAlpha=1;
+  }
+  function loop(){t+=.006; draw(); if(!reduce) requestAnimationFrame(loop)}
+  size(); addEventListener('resize',()=>{size(); draw()});
+  if(reduce){t=1.2; draw()} else loop();
+  matchMedia('(prefers-color-scheme: dark)').addEventListener?.('change',draw);
+})();
+</script>
+
+</body></html>
