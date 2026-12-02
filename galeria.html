@@ -1,0 +1,501 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Galería de medios de Antony Melville: publicaciones de LinkedIn, videos y fotos de campañas, vuelos y apariciones.">
+<title>Galería de medios Antony Melville</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: misma bitácora de vuelo del CV; carrusel horizontal de piezas con filtros y un panel de edición oculto (#editar) */
+:root{
+  --media-h:clamp(520px,78vh,720px); --card-w:min(504px,86vw);
+  --bg:#0A1120; --surface:#101A2E; --surface-2:#15223B; --fg:#E7EDF6; --muted:#8C9CB6; --line:#22314F;
+  --accent:#FF8A3D; --accent-soft:rgba(255,138,61,.14); --sky:#6CC4FF; --ok:#5BD6A0; --bad:#FF6B6B;
+  --f-display:"Chakra Petch","Rajdhani",system-ui,sans-serif;
+  --f-body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,"SFMono-Regular",Menlo,monospace;
+  color-scheme:dark;
+}
+@media (prefers-color-scheme: light){:root:not([data-theme="dark"]){
+  --bg:#F2F5FA; --surface:#FFFFFF; --surface-2:#EAF0F8; --fg:#0D1930; --muted:#53647F; --line:#D3DCEA;
+  --accent:#D9620F; --accent-soft:rgba(217,98,15,.10); --sky:#1A7FC4; --ok:#14804F; --bad:#C0392B; color-scheme:light}}
+:root[data-theme="light"]{
+  --bg:#F2F5FA; --surface:#FFFFFF; --surface-2:#EAF0F8; --fg:#0D1930; --muted:#53647F; --line:#D3DCEA;
+  --accent:#D9620F; --accent-soft:rgba(217,98,15,.10); --sky:#1A7FC4; --ok:#14804F; --bad:#C0392B; color-scheme:light}
+
+*{box-sizing:border-box}
+html{color-scheme:dark light}
+body{margin:0; background:var(--bg); color:var(--fg); font:400 15px/1.6 var(--f-body); -webkit-font-smoothing:antialiased}
+[hidden]{display:none!important}
+.wrap{max-width:1120px; margin:0 auto; padding-left:max(16px,env(safe-area-inset-left,0px)); padding-right:max(16px,env(safe-area-inset-right,0px))}
+a{color:inherit}
+h1,h2{font-family:var(--f-display); text-wrap:balance; margin:0}
+:focus-visible{outline:2px solid var(--accent); outline-offset:2px}
+
+/* Cabecera */
+.top{border-bottom:1px solid var(--line);
+  background:
+    radial-gradient(800px 360px at 90% -20%, var(--accent-soft), transparent 60%),
+    linear-gradient(var(--line) 1px, transparent 1px) 0 0/48px 48px,
+    linear-gradient(90deg, var(--line) 1px, transparent 1px) 0 0/48px 48px, var(--bg)}
+.top .wrap{padding-block:1.6rem 2.4rem}
+.hud{display:flex; flex-wrap:wrap; gap:.5rem 1.4rem; align-items:center; font:500 11.5px/1 var(--f-mono); letter-spacing:.12em; text-transform:uppercase; color:var(--muted)}
+.hud a{text-decoration:none; color:var(--accent); border-bottom:1px dotted var(--accent)}
+.hud b{color:var(--accent); font-weight:500}
+h1{font-size:clamp(2.2rem,6.5vw,4.2rem); line-height:.98; font-weight:700; text-transform:uppercase; margin-top:1.6rem; letter-spacing:-.01em}
+h1 span{color:transparent; -webkit-text-stroke:1.5px var(--fg)}
+.lead{max-width:60ch; color:var(--muted); margin:1rem 0 0; font-size:16px}
+.btn{display:inline-flex; align-items:center; gap:.5rem; font:500 12.5px/1 var(--f-mono); letter-spacing:.04em; padding:.75rem .95rem; border:1px solid var(--line); background:var(--surface); color:var(--fg); border-radius:3px; cursor:pointer; text-decoration:none}
+.btn:hover{border-color:var(--accent); color:var(--accent)}
+.btn.primary{background:var(--accent); color:#0A1120; border-color:var(--accent); font-weight:600}
+.btn.primary:hover{filter:brightness(1.08); color:#0A1120}
+.top .btn{margin-top:1.4rem}
+
+/* NAV COMPARTIDA */
+.site-nav{position:sticky; top:0; z-index:20; background:color-mix(in srgb, var(--bg) 88%, transparent); -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px); border-bottom:1px solid var(--line)}
+.nav-in{display:flex; justify-content:space-between; align-items:center; gap:1rem; padding-block:.7rem}
+.brand{font:700 15px/1 var(--f-display); letter-spacing:.16em; text-decoration:none; text-transform:uppercase}
+.brand b{color:var(--accent); font-weight:700}
+.links{display:flex; gap:.4rem}
+.links a{font:500 12px/1 var(--f-mono); letter-spacing:.12em; text-transform:uppercase; text-decoration:none; color:var(--muted); padding:.6rem .8rem; border:1px solid transparent; border-radius:3px}
+.links a:hover{color:var(--fg)}
+.links a[aria-current="page"]{color:var(--accent); border-color:var(--accent); background:var(--accent-soft)}
+
+.top{position:relative; overflow:hidden}
+.top::after{content:""; position:absolute; inset:0; background:linear-gradient(180deg, transparent 45%, var(--bg)); pointer-events:none}
+#flight{position:absolute; inset:0; width:100%; height:100%; z-index:1; pointer-events:none}
+.top .wrap{position:relative; z-index:2; padding-block:2.4rem 2.6rem}
+.status{display:inline-flex; align-items:center; gap:.5rem}
+.dot{width:8px; height:8px; border-radius:50%; background:var(--accent); box-shadow:0 0 0 0 var(--accent); animation:ping 2s infinite}
+@keyframes ping{0%{box-shadow:0 0 0 0 var(--accent)}70%{box-shadow:0 0 0 10px transparent}100%{box-shadow:0 0 0 0 transparent}}
+@media (prefers-reduced-motion: no-preference){
+  .rise{animation:rise .7s cubic-bezier(.2,.7,.2,1) both}
+  .d1{animation-delay:.05s}.d2{animation-delay:.15s}.d3{animation-delay:.25s}
+  @keyframes rise{from{transform:translateY(10px)}to{transform:none}}
+}
+@media (prefers-reduced-motion: reduce){.dot{animation:none}}
+
+/* Barra de control */
+main .wrap{padding-block:2rem 3.5rem}
+.bar{display:flex; flex-wrap:wrap; gap:1rem; align-items:center; justify-content:space-between; margin-bottom:1rem}
+.filters{display:flex; flex-wrap:wrap; gap:.4rem}
+.chip{font:500 12px/1 var(--f-mono); padding:.55rem .75rem; background:var(--surface-2); color:var(--muted); border:1px solid transparent; border-radius:3px; cursor:pointer; letter-spacing:.04em}
+.chip:hover{color:var(--fg)}
+.chip[aria-pressed="true"]{color:var(--accent); border-color:var(--accent); background:var(--accent-soft)}
+.ctrl{display:flex; align-items:center; gap:.5rem; font:500 12px/1 var(--f-mono); color:var(--muted); letter-spacing:.08em}
+.ctrl button{width:40px; height:40px; display:grid; place-items:center; background:var(--surface); color:var(--fg); border:1px solid var(--line); border-radius:3px; cursor:pointer; font-size:16px}
+.ctrl button:hover:not(:disabled){border-color:var(--accent); color:var(--accent)}
+.ctrl button:disabled{opacity:.35; cursor:default}
+
+/* Carrusel */
+.track{display:flex; gap:16px; overflow-x:auto; scroll-snap-type:x mandatory; align-items:stretch; padding:4px 2px 18px; scrollbar-width:thin; scrollbar-color:var(--accent) var(--line)}
+.card{flex:0 0 var(--card-w); min-width:0; display:flex; flex-direction:column; scroll-snap-align:start; background:var(--surface); border:1px solid var(--line); border-radius:4px; overflow:hidden}
+.media{display:flex; align-items:center; justify-content:center; height:var(--media-h); overflow:hidden; background:var(--surface-2)}
+.media iframe{display:block; width:100%; height:100%; border:0; background:var(--surface-2)}
+.media.ratio iframe{height:auto}
+.media.tall iframe{height:100%; width:auto; max-width:100%}
+.media img{display:block; width:100%; height:100%; object-fit:cover}
+.media video{display:block; width:100%; height:100%; object-fit:contain; background:#000}
+.meta{margin-top:auto; display:grid; grid-template-columns:auto minmax(0,1fr) auto; gap:.7rem; align-items:center; padding:.75rem .9rem; border-top:1px solid var(--line)}
+.cat{font:500 10.5px/1 var(--f-mono); letter-spacing:.12em; text-transform:uppercase; color:var(--accent); border:1px solid var(--accent); padding:.35rem .45rem; border-radius:2px}
+.cat.ex{color:var(--muted); border-color:var(--line)}
+.ttl{font:600 14px/1.3 var(--f-display); overflow-wrap:anywhere}
+.ttl.none{color:var(--muted); font-weight:500}
+.acts{display:flex; gap:.6rem; align-items:center; font:500 12px/1 var(--f-mono)}
+.acts a{text-decoration:none; color:var(--muted); border-bottom:1px dotted var(--muted)}
+.acts a:hover{color:var(--accent); border-color:var(--accent)}
+.acts button{font:inherit; color:var(--bad); background:none; border:0; border-bottom:1px dotted var(--bad); padding:0; cursor:pointer}
+
+/* Espacios libres (modo edición) */
+.slot{background:transparent; border:1px dashed var(--muted)}
+.slot{min-height:calc(var(--media-h) + 52px)}
+.slot form{flex:1; display:grid; align-content:center; gap:.7rem; padding:1.4rem}
+.slot-h{font:600 12px/1 var(--f-mono); letter-spacing:.16em; text-transform:uppercase; color:var(--accent)}
+.slot-p{margin:0; color:var(--muted); font-size:14px}
+.slot-m{margin:0; min-height:1.3em; color:var(--bad); font:500 12.5px/1.4 var(--f-mono)}
+.slot .btn{justify-self:start}
+
+/* Editor */
+.editor{border:1px solid var(--accent); background:var(--accent-soft); border-radius:4px; padding:1.2rem 1.3rem 1.4rem; margin-bottom:2rem}
+.sec-h{display:flex; align-items:center; gap:.7rem; font:600 12px/1 var(--f-mono); letter-spacing:.16em; text-transform:uppercase; color:var(--muted); margin-bottom:1rem}
+.sec-h::after{content:""; flex:1; height:1px; background:var(--line)}
+.sec-h i{font-style:normal; color:var(--accent)}
+.editor label{display:block; font:500 12px/1 var(--f-mono); letter-spacing:.08em; text-transform:uppercase; color:var(--muted); margin:0 0 .5rem}
+.row{display:flex; flex-wrap:wrap; gap:.6rem}
+.row input{flex:1 1 220px; min-width:0}
+.row input:first-child{flex:3 1 320px}
+input[type=text],textarea{font:400 14px/1.4 var(--f-mono); color:var(--fg); background:var(--bg); border:1px solid var(--line); border-radius:3px; padding:.8rem .9rem; width:100%}
+input[type=text]:focus,textarea:focus{border-color:var(--accent); outline:none}
+textarea{resize:vertical; font-size:12.5px}
+#msg{min-height:1.4em; margin:.6rem 0 0; font:500 13px/1.4 var(--f-mono)}
+#msg.ok{color:var(--ok)} #msg.err{color:var(--bad)}
+.editor details{margin:.6rem 0 1.2rem; color:var(--muted); font-size:14px}
+.editor summary{cursor:pointer; color:var(--fg); font-weight:500}
+.editor ol,.editor ul{margin:.5rem 0 0; padding-left:1.2rem; display:grid; gap:.3rem}
+.editor .pub{margin-top:1.3rem}
+.dirty{font:500 12px/1 var(--f-mono); color:var(--accent); margin-left:.5rem}
+code{font:500 12.5px var(--f-mono); background:var(--surface-2); padding:.1rem .35rem; border-radius:2px}
+.empty{color:var(--muted); font:500 13px/1.5 var(--f-mono); margin:.4rem 0 0}
+
+footer{border-top:1px solid var(--line)}
+footer .wrap{padding-block:1.4rem; display:flex; flex-wrap:wrap; justify-content:space-between; gap:.6rem; font:400 11.5px/1.4 var(--f-mono); color:var(--muted); letter-spacing:.06em}
+@media (prefers-reduced-motion: no-preference){.track{scroll-behavior:smooth}}
+</style>
+</head>
+<body>
+<nav class="site-nav" aria-label="Principal">
+  <div class="wrap nav-in">
+    <a class="brand" href="index.html">A<b>.</b>Melville</a>
+    <div class="links">
+      <a href="index.html">CV</a>
+      <a href="galeria.html" aria-current="page">Galería</a>
+    </div>
+  </div>
+</nav>
+
+<header class="top">
+  <canvas id="flight" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <div class="hud rise">
+      <span class="status"><span class="dot"></span><b>Disponible</b> · abierto a nuevos proyectos</span>
+      <span>Bitácora de medios</span>
+      <span><b id="count">00 piezas</b></span>
+    </div>
+    <h1 class="rise d1">Galería<br><span>de medios</span></h1>
+    <p class="lead rise d2">Campañas, vuelos y apariciones: publicaciones de LinkedIn, videos y fotos en un solo carrusel.</p>
+    <a class="btn rise d3" href="https://www.linkedin.com/in/antonymelville" target="_blank" rel="noopener">Ver perfil en LinkedIn ↗</a>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <section id="editor" class="editor" hidden aria-label="Modo edición">
+      <div class="sec-h"><i>//</i> Modo edición<span id="dirty" class="dirty" hidden>cambios sin publicar</span></div>
+      <form id="add-form" autocomplete="off">
+        <label for="url-in">Pega una URL</label>
+        <div class="row">
+          <input id="url-in" type="text" inputmode="url" placeholder="Post de LinkedIn, YouTube, Vimeo, Instagram, foto.jpg o video.mp4" required>
+          <input id="title-in" type="text" placeholder="Título (opcional)">
+          <button class="btn primary" type="submit">Agregar</button>
+        </div>
+        <p id="msg" role="status" aria-live="polite"></p>
+      </form>
+      <details>
+        <summary>¿Qué enlace pego de LinkedIn?</summary>
+        <ol>
+          <li>Abre tu publicación en LinkedIn y toca los tres puntos (<b>⋯</b>).</li>
+          <li>Elige <b>Copiar enlace a la publicación</b> y pégalo arriba.</li>
+          <li>Si prefieres, usa <b>Insertar esta publicación</b> y pega todo el código <code>&lt;iframe…&gt;</code>: también funciona y respeta el alto que te da LinkedIn.</li>
+        </ol>
+        <p>La publicación debe ser pública. Los enlaces cortos <code>lnkd.in</code> no sirven.</p>
+      </details>
+      <div class="pub">
+        <label for="export">Lista para publicar</label>
+        <textarea id="export" readonly rows="6" spellcheck="false"></textarea>
+        <div class="row" style="margin-top:.6rem">
+          <button class="btn primary" type="button" id="copy">Copiar lista</button>
+          <button class="btn" type="button" id="reset">Volver a la lista publicada</button>
+        </div>
+        <details open>
+          <summary>Cómo dejarlo publicado en GitHub</summary>
+          <ol>
+            <li>Presiona <b>Copiar lista</b>.</li>
+            <li>En tu repositorio, abre <code>galeria.html</code> y presiona el lápiz para editarlo.</li>
+            <li>Busca <code>&lt;script id="media-data" type="application/json"&gt;</code> y reemplaza lo que hay entre esa línea y <code>&lt;/script&gt;</code> por la lista copiada.</li>
+            <li>Presiona <b>Commit changes</b>. En 1 o 2 minutos lo verá cualquier visitante.</li>
+          </ol>
+          <p>Mientras no la publiques, lo que agregues solo se ve en este navegador.</p>
+        </details>
+      </div>
+    </section>
+
+    <div class="sec-h"><i>//</i> Registro de medios</div>
+    <div class="bar">
+      <div class="filters" id="filters" role="group" aria-label="Filtrar por tipo"></div>
+      <div class="ctrl"><span id="pos" aria-live="polite"></span>
+        <button type="button" id="prev" aria-label="Anterior">←</button>
+        <button type="button" id="next" aria-label="Siguiente">→</button>
+      </div>
+    </div>
+    <div class="track" id="track" tabindex="0" aria-label="Carrusel de medios. Usa las flechas del teclado para avanzar."></div>
+    <p class="empty" id="note" hidden></p>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>ANTONY MELVILLE · MARKETING × TECH × DRONES</span>
+    <span>Santiago, Chile · Referencias disponibles a solicitud</span>
+  </div>
+</footer>
+
+<!-- Lista publicada. Reemplaza el contenido de este bloque con la lista que copias en el modo edición (galeria.html#editar). -->
+<script id="media-data" type="application/json">[
+  {
+    "url": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7454584915330744320/",
+    "title": "Video 1",
+    "h": 1084
+  },
+  {
+    "url": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7413933687332986880/",
+    "title": "Video 2",
+    "h": 895
+  },
+  {
+    "url": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7080987108999340032/",
+    "title": "Video 3",
+    "h": 844
+  }
+]</script>
+
+<script>
+(function(){
+  'use strict';
+  var KEY='am-media-draft-v1';
+  var IMG=/\.(jpe?g|png|webp|gif|avif|svg)(\?.*)?$/i, VID=/\.(mp4|webm|mov|m4v)(\?.*)?$/i;
+  var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var $=function(id){return document.getElementById(id)};
+  var track=$('track'), filtersEl=$('filters'), posEl=$('pos'), prev=$('prev'), next=$('next');
+
+  /* ---------- Lectura de URLs ---------- */
+  function okUrl(u){ return /^[a-z][a-z0-9+.-]*:/i.test(u) ? /^https?:/i.test(u) : !/^\/\//.test(u); }
+  function parse(raw){
+    var s=String(raw||'').trim(), h=null, m;
+    if(!s) return {error:'Pega una URL.'};
+    var ifr=s.match(/<iframe[^>]*\ssrc=["']([^"']+)["']/i);
+    if(ifr){ var hm=s.match(/\sheight=["']?(\d{2,4})/i); if(hm) h=+hm[1]; s=ifr[1].replace(/&amp;/g,'&'); }
+    if(/lnkd\.in/i.test(s)) return {error:'Los enlaces lnkd.in no sirven. Copia el enlace largo desde ⋯ → Copiar enlace a la publicación.'};
+    if(/linkedin\.com/i.test(s)){
+      m=s.match(/urn:li:(activity|share|ugcPost):(\d{8,25})/i) || s.match(/[-_](activity|share|ugcPost)[-_](\d{8,25})/i);
+      if(!m){
+        if(/linkedin\.com\/(in|company)\//i.test(s) && !/posts|feed|embed/i.test(s))
+          return {error:'Ese enlace es de un perfil, no de una publicación. Abre el post y usa ⋯ → Copiar enlace a la publicación.'};
+        return {error:'No encuentro el identificador de la publicación en ese enlace de LinkedIn.'};
+      }
+      var t={activity:'activity',share:'share',ugcpost:'ugcPost'}[m[1].toLowerCase()];
+      var urn='urn:li:'+t+':'+m[2];
+      return {kind:'embed', cat:'LinkedIn', embed:'https://www.linkedin.com/embed/feed/update/'+urn, h:h||600, hGiven:!!h,
+              open:'https://www.linkedin.com/feed/update/'+urn+'/', norm:'https://www.linkedin.com/feed/update/'+urn+'/'};
+    }
+    m=s.match(/(?:youtube\.com\/(?:watch\?(?:[^#]*&)?v=|shorts\/|embed\/|live\/)|youtu\.be\/)([\w-]{11})/i);
+    if(m){ var sh=/shorts\//i.test(s);
+      return {kind:'embed', cat:'Video', embed:'https://www.youtube-nocookie.com/embed/'+m[1], ratio:sh?'9/16':'16/9',
+              open:'https://www.youtube.com/watch?v='+m[1], norm:sh?'https://www.youtube.com/shorts/'+m[1]:'https://www.youtube.com/watch?v='+m[1]}; }
+    m=s.match(/vimeo\.com\/(?:video\/)?(\d{6,12})/i);
+    if(m) return {kind:'embed', cat:'Video', embed:'https://player.vimeo.com/video/'+m[1], ratio:'16/9', open:'https://vimeo.com/'+m[1], norm:'https://vimeo.com/'+m[1]};
+    m=s.match(/instagram\.com\/(p|reel|tv)\/([\w-]+)/i);
+    if(m) return {kind:'embed', cat:'Instagram', embed:'https://www.instagram.com/'+m[1].toLowerCase()+'/'+m[2]+'/embed', h:h||640, hGiven:!!h,
+                  open:'https://www.instagram.com/'+m[1].toLowerCase()+'/'+m[2]+'/', norm:'https://www.instagram.com/'+m[1].toLowerCase()+'/'+m[2]+'/'};
+    if(okUrl(s) && VID.test(s)) return {kind:'video', cat:'Video', src:s, open:s, norm:s};
+    if(okUrl(s) && IMG.test(s)) return {kind:'image', cat:'Foto', src:s, open:s, norm:s};
+    return {error:'No reconozco ese enlace. Sirven posts de LinkedIn, YouTube, Vimeo, Instagram, fotos (.jpg, .png, .webp) y videos (.mp4).'};
+  }
+
+  /* ---------- Estado ---------- */
+  var published=[]; try{ var a=JSON.parse($('media-data').textContent); if(Array.isArray(a)) published=a; }catch(e){}
+  var items=[], edit=false, filter='all';
+
+  function load(){
+    edit=location.hash==='#editar'; items=published.slice();
+    if(edit){ try{ var d=JSON.parse(localStorage.getItem(KEY)); if(Array.isArray(d)) items=d; }catch(e){} }
+  }
+  function save(){ if(!edit) return; try{ localStorage.setItem(KEY,JSON.stringify(items)); }catch(e){} }
+  function exportText(list){
+    return JSON.stringify(list.map(function(it){var o={url:it.url}; if(it.title) o.title=it.title; if(it.h) o.h=it.h; return o;}),null,2).replace(/</g,'\\u003c');
+  }
+
+  /* ---------- Ejemplos (solo cuando la lista está vacía) ---------- */
+  function ph(txt,sub){
+    var svg='<svg xmlns="http://www.w3.org/2000/svg" width="880" height="620" viewBox="0 0 880 620"><rect width="880" height="620" fill="#101A2E"/>'+
+      '<g stroke="#22314F" stroke-width="1">'+Array.apply(null,Array(19)).map(function(_,i){return '<path d="M'+(i*48)+' 0V620"/>'}).join('')+Array.apply(null,Array(14)).map(function(_,i){return '<path d="M0 '+(i*48)+'H880"/>'}).join('')+'</g>'+
+      '<circle cx="440" cy="250" r="64" fill="none" stroke="#FF8A3D" stroke-width="3" stroke-dasharray="6 8"/><path d="M416 226l48 48M464 226l-48 48" stroke="#FF8A3D" stroke-width="4"/>'+
+      '<text x="440" y="390" text-anchor="middle" font-family="monospace" font-size="26" fill="#E7EDF6">'+txt+'</text>'+
+      '<text x="440" y="430" text-anchor="middle" font-family="monospace" font-size="18" fill="#8C9CB6">'+sub+'</text></svg>';
+    return 'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg);
+  }
+  var EXAMPLES=[
+    {title:'Ejemplo: tu mejor vuelo de dron', p:{kind:'image',cat:'Foto',src:ph('TU MEJOR VUELO','EJEMPLO · reemplázalo en modo edición')}, ex:true},
+    {title:'Ejemplo: una campaña con creadores', p:{kind:'image',cat:'Foto',src:ph('TU CAMPAÑA','EJEMPLO · pega la URL de un post')}, ex:true},
+    {title:'Ejemplo: una aparición en medios', p:{kind:'image',cat:'Foto',src:ph('TU APARICIÓN EN MEDIOS','EJEMPLO · video, foto o post')}, ex:true},
+    {title:'Ejemplo: un lanzamiento de producto', p:{kind:'image',cat:'Foto',src:ph('TU LANZAMIENTO','EJEMPLO · video, foto o post')}, ex:true},
+    {title:'Ejemplo: un evento o activación', p:{kind:'image',cat:'Foto',src:ph('TU EVENTO','EJEMPLO · video, foto o post')}, ex:true},
+    {title:'Ejemplo: tu publicación más destacada', p:{kind:'image',cat:'Foto',src:ph('TU POST DESTACADO','EJEMPLO · pega la URL de LinkedIn')}, ex:true}
+  ];
+
+  /* ---------- Render ---------- */
+  function build(){
+    var out=[];
+    items.forEach(function(it,i){ var p=parse(it.url); if(!p.error){ if(it.h && p.h) p.h=it.h; out.push({title:it.title||'', p:p, idx:i}); } });
+    return out;
+  }
+  function card(it){
+    var p=it.p, el=document.createElement('article'); el.className='card'; el.dataset.cat=p.cat;
+    var media=document.createElement('div'); media.className='media';
+    if(p.kind==='image'){
+      var img=new Image(); img.src=p.src; img.alt=it.title||'Foto'; img.loading='lazy'; img.decoding='async'; media.appendChild(img);
+    }else if(p.kind==='video'){
+      var v=document.createElement('video'); v.src=p.src; v.controls=true; v.preload='metadata'; v.playsInline=true; media.appendChild(v);
+    }else{
+      var f=document.createElement('iframe'); f.src=p.embed; f.loading='lazy'; f.allowFullscreen=true;
+      f.title=(it.title||p.cat)+' (contenido incrustado)';
+      f.setAttribute('allow','autoplay; encrypted-media; picture-in-picture; fullscreen');
+      f.referrerPolicy='strict-origin-when-cross-origin';
+      if(p.ratio){ media.classList.add('ratio'); f.style.aspectRatio=p.ratio; if(p.ratio==='9/16') media.classList.add('tall'); }
+      media.appendChild(f);
+    }
+    var meta=document.createElement('div'); meta.className='meta';
+    var cat=document.createElement('span'); cat.className='cat'+(it.ex?' ex':''); cat.textContent=it.ex?'Ejemplo':p.cat;
+    var ttl=document.createElement('span'); ttl.className='ttl'+(it.title?'':' none'); ttl.textContent=it.title||'Sin título';
+    var acts=document.createElement('span'); acts.className='acts';
+    if(p.open && !it.ex){ var a=document.createElement('a'); a.href=p.open; a.target='_blank'; a.rel='noopener'; a.textContent='Abrir ↗'; acts.appendChild(a); }
+    if(edit && !it.ex){ var b=document.createElement('button'); b.type='button'; b.textContent='Quitar'; b.setAttribute('aria-label','Quitar '+(it.title||p.cat)); b.addEventListener('click',function(){ items.splice(it.idx,1); save(); render(); }); acts.appendChild(b); }
+    meta.appendChild(cat); meta.appendChild(ttl); meta.appendChild(acts);
+    el.appendChild(media); el.appendChild(meta);
+    return el;
+  }
+  function render(){
+    var list=build(), real=list.length, showEx=real===0 && !edit, keep=track.scrollLeft; if(showEx) list=EXAMPLES;
+    var cats=[]; list.forEach(function(it){ if(cats.indexOf(it.p.cat)<0) cats.push(it.p.cat); });
+    if(filter!=='all' && cats.indexOf(filter)<0) filter='all';
+    $('editor').hidden=!edit;
+    $('count').textContent = showEx ? 'ejemplos' : String(real).padStart(2,'0')+(real===1?' pieza':' piezas');
+    // filtros
+    filtersEl.textContent='';
+    if(cats.length>1){
+      ['all'].concat(cats).forEach(function(c){
+        var b=document.createElement('button'); b.type='button'; b.className='chip'; b.textContent=c==='all'?'Todo':c;
+        b.setAttribute('aria-pressed',String(c===filter));
+        b.addEventListener('click',function(){ filter=c; render(); track.scrollTo({left:0}); });
+        filtersEl.appendChild(b);
+      });
+    }
+    // tarjetas
+    track.textContent='';
+    list.forEach(function(it){ if(filter==='all'||it.p.cat===filter) track.appendChild(card(it)); });
+    if(edit && filter==='all'){
+      var free=real<6?6-real:1;
+      for(var k=0;k<free;k++) track.appendChild(slot(real+k+1));
+    }
+    var note=$('note');
+    if(showEx){ note.hidden=false; note.textContent='Pronto: publicaciones, videos y fotos.'; }
+    else if(edit && real===0){ note.hidden=false; note.textContent='Pega una URL en cualquiera de los 6 espacios para empezar.'; }
+    else note.hidden=true;
+    track.scrollTo({left:keep, behavior:'instant'});
+    // editor
+    if(edit){
+      $('export').value=exportText(items);
+      $('dirty').hidden = exportText(items)===exportText(published);
+    }
+    updatePos();
+  }
+
+  /* ---------- Carrusel ---------- */
+  function cards(){ return Array.prototype.filter.call(track.children,function(c){return !c.hidden}); }
+  function step(){ var c=cards()[0]; return c ? c.offsetWidth+16 : track.clientWidth*.85; }
+  function go(dir){ track.scrollBy({left:dir*step(), behavior:reduce?'auto':'smooth'}); }
+  function updatePos(){
+    var n=cards().length, i=Math.min(n-1,Math.max(0,Math.round(track.scrollLeft/step())));
+    posEl.textContent = n ? String(i+1).padStart(2,'0')+' / '+String(n).padStart(2,'0') : '';
+    prev.disabled = track.scrollLeft<4;
+    next.disabled = track.scrollLeft+track.clientWidth >= track.scrollWidth-4;
+  }
+  var tick=false; track.addEventListener('scroll',function(){ if(tick) return; tick=true; requestAnimationFrame(function(){tick=false; updatePos();}); });
+  prev.addEventListener('click',function(){go(-1)}); next.addEventListener('click',function(){go(1)});
+  track.addEventListener('keydown',function(e){ if(e.key==='ArrowRight'){e.preventDefault(); go(1);} else if(e.key==='ArrowLeft'){e.preventDefault(); go(-1);} });
+  addEventListener('resize',updatePos);
+
+  /* ---------- Editor ---------- */
+  var msg=$('msg');
+  function say(t,ok){ msg.textContent=t; msg.className=ok?'ok':'err'; }
+  function addItem(raw,title){
+    var p=parse(raw);
+    if(p.error) return {error:p.error};
+    if(items.some(function(it){return it.url===p.norm;})) return {error:'Esa pieza ya está en la galería.'};
+    var it={url:p.norm}, t=(title||'').trim(); if(t) it.title=t; if(p.hGiven) it.h=p.h;
+    items.push(it); save(); return {cat:p.cat};
+  }
+  function slot(n){
+    var el=document.createElement('article'); el.className='card slot';
+    var f=document.createElement('form'); f.autocomplete='off';
+    var h=document.createElement('div'); h.className='slot-h'; h.textContent='Espacio '+String(n).padStart(2,'0');
+    var p=document.createElement('p'); p.className='slot-p'; p.textContent='Pega la URL de un post de LinkedIn, un video o una foto.';
+    var u=document.createElement('input'); u.type='text'; u.required=true; u.placeholder='https://…'; u.setAttribute('aria-label','URL para el espacio '+n); u.inputMode='url';
+    var t=document.createElement('input'); t.type='text'; t.placeholder='Título (opcional)'; t.setAttribute('aria-label','Título para el espacio '+n);
+    var b=document.createElement('button'); b.type='submit'; b.className='btn primary'; b.textContent='Agregar aquí';
+    var m=document.createElement('p'); m.className='slot-m'; m.setAttribute('role','status');
+    f.appendChild(h); f.appendChild(p); f.appendChild(u); f.appendChild(t); f.appendChild(b); f.appendChild(m); el.appendChild(f);
+    f.addEventListener('submit',function(e){
+      e.preventDefault();
+      var r=addItem(u.value,t.value);
+      if(r.error){ m.textContent=r.error; return; }
+      render(); say('Agregado: '+r.cat+'.',true);
+    });
+    return el;
+  }
+  $('add-form').addEventListener('submit',function(e){
+    e.preventDefault();
+    var r=addItem($('url-in').value,$('title-in').value);
+    if(r.error){ say(r.error,false); return; }
+    filter='all'; render();
+    $('url-in').value=''; $('title-in').value='';
+    say('Agregado: '+r.cat+'.',true);
+    var c=cards()[items.length-1]; if(c) track.scrollTo({left:c.offsetLeft-track.offsetLeft, behavior:reduce?'instant':'smooth'});
+  });
+  $('copy').addEventListener('click',function(){
+    var ta=$('export'), txt=ta.value;
+    function fallback(){ ta.focus(); ta.select(); var ok=false; try{ ok=document.execCommand('copy'); }catch(e){} say(ok?'Lista copiada.':'Selecciona el texto de la lista y cópialo con Ctrl/Cmd + C.',ok); }
+    if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(txt).then(function(){say('Lista copiada.',true)},fallback); } else fallback();
+  });
+  $('reset').addEventListener('click',function(){ items=published.slice(); try{ localStorage.removeItem(KEY); }catch(e){} render(); say('Se restauró la lista publicada.',true); });
+  addEventListener('hashchange',function(){ load(); render(); });
+
+  window.__gallery={parse:parse};
+  load(); render();
+})();
+
+(function(){
+  const c=document.getElementById('flight'); if(!c) return;
+  const ctx=c.getContext('2d');
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let w,h,dpr,t=0;
+  function size(){dpr=Math.min(devicePixelRatio||1,2); w=c.clientWidth; h=c.clientHeight; c.width=w*dpr; c.height=h*dpr; ctx.setTransform(dpr,0,0,dpr,0,0)}
+  function col(name){return getComputedStyle(document.documentElement).getPropertyValue(name).trim()}
+  // flight path: smooth lissajous across the right side of the hero
+  function pt(s){const cx=w*.74, cy=h*.42, rx=Math.min(w*.22,280), ry=Math.min(h*.28,150);
+    return [cx+rx*Math.sin(s), cy+ry*Math.sin(2*s)*.8]}
+  function draw(){
+    ctx.clearRect(0,0,w,h);
+    const acc=col('--accent'), sky=col('--sky'), line=col('--line');
+    // radar rings
+    const [rcx,rcy]=[w*.74,h*.42];
+    ctx.strokeStyle=line; ctx.lineWidth=1;
+    for(let r=60;r<380;r+=70){ctx.beginPath(); ctx.arc(rcx,rcy,r,0,Math.PI*2); ctx.stroke()}
+    // sweep
+    ctx.save(); ctx.translate(rcx,rcy); ctx.rotate(t*.6);
+    const g=ctx.createLinearGradient(0,0,340,0); g.addColorStop(0,sky); g.addColorStop(1,'transparent');
+    ctx.globalAlpha=.18; ctx.fillStyle=g; ctx.beginPath(); ctx.moveTo(0,0); ctx.arc(0,0,340,-.18,.18); ctx.closePath(); ctx.fill(); ctx.restore();
+    // path
+    ctx.globalAlpha=.55; ctx.setLineDash([4,6]); ctx.strokeStyle=sky; ctx.beginPath();
+    for(let s=0;s<=Math.PI*2+.01;s+=.04){const [x,y]=pt(s); s?ctx.lineTo(x,y):ctx.moveTo(x,y)} ctx.stroke(); ctx.setLineDash([]);
+    // trail
+    for(let i=0;i<40;i++){const [x,y]=pt(t-i*.02); ctx.globalAlpha=(1-i/40)*.8; ctx.fillStyle=acc; ctx.beginPath(); ctx.arc(x,y,2.4*(1-i/40)+.6,0,Math.PI*2); ctx.fill()}
+    // drone
+    const [x,y]=pt(t); ctx.globalAlpha=1; ctx.strokeStyle=acc; ctx.lineWidth=1.6;
+    ctx.beginPath(); ctx.moveTo(x-9,y-9); ctx.lineTo(x+9,y+9); ctx.moveTo(x+9,y-9); ctx.lineTo(x-9,y+9); ctx.stroke();
+    for(const [dx,dy] of [[-9,-9],[9,-9],[-9,9],[9,9]]){ctx.beginPath(); ctx.arc(x+dx,y+dy,4.5,0,Math.PI*2); ctx.stroke()}
+    ctx.fillStyle=acc; ctx.fillRect(x-3,y-3,6,6);
+    // telemetry label
+    ctx.font='500 10px "IBM Plex Mono", monospace'; ctx.fillStyle=col('--muted');
+    ctx.fillText('ALT '+(118+Math.round(Math.sin(t*1.3)*6))+' m · '+(14+Math.round(Math.cos(t)*2))+' m/s',x+16,y-14);
+    ctx.globalAlpha=1;
+  }
+  function loop(){t+=.006; draw(); if(!reduce) requestAnimationFrame(loop)}
+  size(); addEventListener('resize',()=>{size(); draw()});
+  if(reduce){t=1.2; draw()} else loop();
+  matchMedia('(prefers-color-scheme: dark)').addEventListener?.('change',draw);
+})();
+</script>
+</body>
+</html>

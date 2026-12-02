@@ -1,6 +1,10 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="CV de Antony Melville: marketing tech, influencers y piloto de drones DGAC.">
 <title>Antony Melville CV</title>
-<meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <style>
@@ -22,10 +26,23 @@
 
 *{box-sizing:border-box}
 body{background:var(--bg); color:var(--fg); font:400 15px/1.6 var(--f-body); -webkit-font-smoothing:antialiased}
-.wrap{max-width:1080px; margin:0 auto; padding-left:max(16px, env(safe-area-inset-left,0px)); padding-right:max(16px, env(safe-area-inset-right,0px))}
+.wrap{max-width:1120px; margin:0 auto; padding-left:max(16px, env(safe-area-inset-left,0px)); padding-right:max(16px, env(safe-area-inset-right,0px))}
 a{color:inherit}
 .mono{font-family:var(--f-mono)}
 h1,h2,h3{font-family:var(--f-display); text-wrap:balance; margin:0}
+
+/* NAV COMPARTIDA */
+.site-nav{position:sticky; top:0; z-index:20; background:color-mix(in srgb, var(--bg) 88%, transparent); -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px); border-bottom:1px solid var(--line)}
+.nav-in{display:flex; justify-content:space-between; align-items:center; gap:1rem; padding-block:.7rem}
+.brand{font:700 15px/1 var(--f-display); letter-spacing:.16em; text-decoration:none; text-transform:uppercase}
+.brand b{color:var(--accent); font-weight:700}
+.links{display:flex; gap:.4rem}
+.links a{font:500 12px/1 var(--f-mono); letter-spacing:.12em; text-transform:uppercase; text-decoration:none; color:var(--muted); padding:.6rem .8rem; border:1px solid transparent; border-radius:3px}
+.links a:hover{color:var(--fg)}
+.links a[aria-current="page"]{color:var(--accent); border-color:var(--accent); background:var(--accent-soft)}
+.btn{display:inline-flex; align-items:center; gap:.5rem; font:500 12.5px/1 var(--f-mono); letter-spacing:.04em; padding:.8rem 1rem; border:1px solid var(--line); background:var(--surface); color:var(--fg); border-radius:3px; text-decoration:none}
+.btn:hover{border-color:var(--accent); color:var(--accent)}
+.go{margin-top:.4rem}
 
 /* HERO */
 .hero{position:relative; overflow:hidden; border-bottom:1px solid var(--line);
@@ -130,7 +147,7 @@ footer .wrap{padding-block:1.4rem; display:flex; flex-wrap:wrap; justify-content
 @media print{
   :root{--bg:#fff; --surface:#fff; --surface-2:#F1F4F8; --fg:#0D1930; --muted:#4D5D78; --line:#D3DCEA; --accent:#D9620F; --accent-soft:#FFF3EA; --sky:#1A7FC4}
   body{font-size:11pt}
-  #flight,.hero::after{display:none}
+  #flight,.hero::after,.site-nav,.go{display:none}
   .hero{background:#fff}
   .hero .wrap{padding-block:0 1rem}
   .dot{animation:none}
@@ -139,6 +156,19 @@ footer .wrap{padding-block:1.4rem; display:flex; flex-wrap:wrap; justify-content
   .name span{-webkit-text-stroke:1px var(--fg)}
 }
 </style>
+
+<style>html{color-scheme:dark light}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+</head>
+<body>
+<nav class="site-nav" aria-label="Principal">
+  <div class="wrap nav-in">
+    <a class="brand" href="index.html">A<b>.</b>Melville</a>
+    <div class="links">
+      <a href="index.html" aria-current="page">CV</a>
+      <a href="galeria.html">Galería</a>
+    </div>
+  </div>
+</nav>
 
 <header class="hero">
   <canvas id="flight" aria-hidden="true"></canvas>
@@ -286,6 +316,8 @@ footer .wrap{padding-block:1.4rem; display:flex; flex-wrap:wrap; justify-content
           <div><b>Asesor de Ventas</b><span>LG Mobile · 2011</span><br>Mi entrada al mundo tech.</div>
         </div>
       </article>
+
+      <a class="btn go" href="galeria.html">Ver galería de medios →</a>
     </div>
   </div>
 </main>
@@ -293,7 +325,7 @@ footer .wrap{padding-block:1.4rem; display:flex; flex-wrap:wrap; justify-content
 <footer>
   <div class="wrap">
     <span>ANTONY MELVILLE · MARKETING × TECH × DRONES</span>
-    <span>Referencias disponibles a solicitud</span>
+    <span>Santiago, Chile · Referencias disponibles a solicitud</span>
   </div>
 </footer>
 
@@ -341,4 +373,5 @@ footer .wrap{padding-block:1.4rem; display:flex; flex-wrap:wrap; justify-content
 })();
 </script>
 
-</body></html>
+</body>
+</html>
