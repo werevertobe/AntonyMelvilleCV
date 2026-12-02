@@ -234,6 +234,11 @@ footer .wrap{padding-block:1.4rem; display:flex; flex-wrap:wrap; justify-content
 <!-- Lista publicada. Reemplaza el contenido de este bloque con la lista que copias en el modo edición (galeria.html#editar). -->
 <script id="media-data" type="application/json">[
   {
+    "url": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7533508184712441856/?collapsed=1",
+    "title": "Video 4",
+    "h": 550
+  },
+  {
     "url": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7454584915330744320/",
     "title": "Video 1",
     "h": 1084
@@ -275,9 +280,9 @@ footer .wrap{padding-block:1.4rem; display:flex; flex-wrap:wrap; justify-content
         return {error:'No encuentro el identificador de la publicación en ese enlace de LinkedIn.'};
       }
       var t={activity:'activity',share:'share',ugcpost:'ugcPost'}[m[1].toLowerCase()];
-      var urn='urn:li:'+t+':'+m[2];
-      return {kind:'embed', cat:'LinkedIn', embed:'https://www.linkedin.com/embed/feed/update/'+urn, h:h||600, hGiven:!!h,
-              open:'https://www.linkedin.com/feed/update/'+urn+'/', norm:'https://www.linkedin.com/feed/update/'+urn+'/'};
+      var urn='urn:li:'+t+':'+m[2], col=/[?&]collapsed=1/i.test(s)?'?collapsed=1':'';
+      return {kind:'embed', cat:'LinkedIn', embed:'https://www.linkedin.com/embed/feed/update/'+urn+col, h:h||600, hGiven:!!h,
+              open:'https://www.linkedin.com/feed/update/'+urn+'/', norm:'https://www.linkedin.com/feed/update/'+urn+'/'+col};
     }
     m=s.match(/(?:youtube\.com\/(?:watch\?(?:[^#]*&)?v=|shorts\/|embed\/|live\/)|youtu\.be\/)([\w-]{11})/i);
     if(m){ var sh=/shorts\//i.test(s);
